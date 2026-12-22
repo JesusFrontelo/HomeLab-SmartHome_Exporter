@@ -1,0 +1,16 @@
+[Unit]
+Description=SmartThings Prometheus Exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=%h/HomeLab-SmartHome_Exporter
+Environment="SMARTTHINGS_CLI_PATH=/absolute/path/to/smartthings"
+ExecStart=%h/HomeLab-SmartHome_Exporter/.venv/bin/smarthome-exporter
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
