@@ -27,6 +27,27 @@ Prometheus.
 
 ## Install
 
+### Install the SmartThings CLI
+
+Download the Linux standalone archive for your Raspberry Pi's CPU architecture
+from the [official SmartThings CLI releases](https://github.com/SmartThingsCommunity/smartthings-cli/releases).
+Extract the `smartthings` executable and place it in a directory on your
+`PATH`, such as `~/.local/bin` or `/usr/local/bin`, then make sure it is
+executable. The standalone binary does not require Node.js or npm. See the
+[official CLI installation instructions](https://github.com/SmartThingsCommunity/smartthings-cli#installation)
+for other platforms and installation options.
+
+Verify that the CLI is available:
+
+```bash
+smartthings --version
+```
+
+When installing it under a user's home directory, make sure the systemd unit
+uses that user's CLI path in `SMARTTHINGS_CLI_PATH`.
+
+### Install the exporter
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
